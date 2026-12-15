@@ -1,0 +1,17 @@
+{
+  "name": "GLY 활동계획 대시보드",
+  "short_name": "GLY 활동계획",
+  "description": "청주공장 제품팀 GLY 활동계획 · 현장 사진 공유",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f4fd1",
+  "theme_color": "#1f4fd1",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

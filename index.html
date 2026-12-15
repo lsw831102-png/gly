@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GLY 활동계획</title>
+<meta name="theme-color" content="#1f4fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GLY 활동계획">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#f4f5f7;font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
+  #app{position:fixed;inset:env(safe-area-inset-top) 0 0 0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;display:block;background:#f4f5f7}
+  #splash{position:fixed;inset:0;background:#1f4fd1;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:2;transition:opacity .35s}
+  #splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  #splash b{font-size:20px}#splash span{font-size:13px;opacity:.85}
+  #splash.hide{opacity:0;pointer-events:none}
+  #off{display:none;position:fixed;inset:0;background:#f4f5f7;color:#1b1f24;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:3;text-align:center;padding:24px}
+  #off button{font:inherit;font-weight:700;background:#1f4fd1;color:#fff;border:0;border-radius:12px;padding:14px 26px;font-size:16px}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><b>GLY 활동계획</b><span>불러오는 중…</span></div>
+<div id="off"><b>인터넷에 연결되지 않았어요</b><span>와이파이나 데이터를 켜고 다시 열어 주세요.</span><button onclick="location.reload()">다시 시도</button></div>
+<iframe id="app" title="GLY 활동계획 대시보드" allow="camera; clipboard-read; clipboard-write" src="about:blank"></iframe>
+<script>
+{
+  // ▼ 대시보드 주소 (Apps Script 웹 앱 /exec 주소). 주소가 바뀌면 이 한 줄만 고치세요.
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbyre_-ueqK4I_LdFf7dtK-UQuTysZL05tI5BT56XzhgthTIDq0VelgCQ103GfIsYKHC/exec';
+  const f = document.getElementById('app'), s = document.getElementById('splash'), off = document.getElementById('off');
+  const show = () => { s.classList.add('hide'); };
+  if (!navigator.onLine) { off.style.display = 'flex'; s.classList.add('hide'); }
+  else { f.addEventListener('load', () => { if (f.src !== 'about:blank') setTimeout(show, 600); }); f.src = APP_URL; setTimeout(show, 8000); }
+  window.addEventListener('online', () => location.reload());
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
