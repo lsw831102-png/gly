@@ -1,6 +1,6 @@
 // GLY 앱 껍데기용 서비스 워커: 껍데기 파일만 저장해 두고, 대시보드 내용은 항상 인터넷에서 새로 받아요.
-const CACHE = 'gly-shell-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'gly-shell-v5';
+const SHELL = ['./', './index.html', './install.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
