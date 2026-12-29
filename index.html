@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GLY 활동계획</title>
+<title>청주공장 활동계획</title>
 <meta name="theme-color" content="#1f4fd1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="GLY 활동계획">
+<meta name="apple-mobile-web-app-title" content="청주공장 활동계획">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -38,23 +38,23 @@
 </style>
 </head>
 <body>
-<div id="splash"><img src="icon-192.png" alt=""><b>GLY 활동계획</b><span id="sp">불러오는 중…</span>
+<div id="splash"><img src="icon-192.png" alt=""><b>청주공장 활동계획</b><span id="sp">불러오는 중…</span>
   <div id="fb" hidden><p>화면을 불러오지 못했어요.</p><button id="go">바로 열기</button><button id="re" class="sec">다시 시도</button></div></div>
 <div id="off"><b>인터넷에 연결되지 않았어요</b><span>와이파이나 데이터를 켜고 다시 열어 주세요.</span><button onclick="location.reload()">다시 시도</button></div>
 <div id="inst" hidden><div class="w">
-  <img src="icon-192.png" alt="GLY 앱 아이콘"><h1>GLY 활동계획</h1><p class="sub">청주공장 제품팀 GLY 활동 · 현장 사진 공유</p>
+  <img src="icon-192.png" alt="앱 아이콘"><h1>청주공장 활동계획</h1><p class="sub">팀별 활동계획 · 현장 사진 공유</p>
   <div id="iBtn" hidden><button class="btn" id="installBtn">📲 앱 설치</button><p class="note">누르면 설치 창이 뜹니다 → <b>설치</b>를 누르세요.<br>창이 안 뜨면 아래에 메뉴 설치 방법이 나옵니다.</p></div>
-  <div id="iDone" hidden><p style="font-size:42px;margin:0">✅</p><p style="font-size:18px;font-weight:700;margin:4px 0 8px">설치가 끝났어요</p><p class="note" style="margin-top:0">휴대폰 화면의 파란 <b>GLY 활동계획</b> 아이콘으로 여세요.</p></div>
+  <div id="iDone" hidden><p style="font-size:42px;margin:0">✅</p><p style="font-size:18px;font-weight:700;margin:4px 0 8px">설치가 끝났어요</p><p class="note" style="margin-top:0">휴대폰 화면의 파란 <b>청주공장 활동계획</b> 아이콘으로 여세요.</p></div>
   <div id="iIOS" hidden class="card"><b>아이폰 설치 방법</b> (사파리)<ol><li>화면 아래 <b>공유(□↑)</b></li><li><b>홈 화면에 추가</b></li><li>오른쪽 위 <b>추가</b></li></ol></div>
   <div id="iMan" hidden class="card" style="margin-top:14px"><b>설치 창이 안 뜨면 메뉴에서 설치하세요</b><ol><li><b>크롬</b>이나 <b>삼성 인터넷</b>으로 엽니다<br><small>(카카오톡 등: ⋮ → 다른 브라우저로 열기)</small></li><li>크롬: <b>⋮ → 앱 설치</b><br>삼성 인터넷: <b>≡ → 현재 페이지 추가 → 홈 화면</b></li></ol></div>
   <button class="btn sec" id="skip">설치 없이 바로 열기</button>
   <p class="note">로그인은 사번으로 합니다. 처음엔 본인 비밀번호를 정해 주세요.</p>
 </div></div>
-<iframe id="app" title="GLY 활동계획 대시보드" allow="camera; clipboard-read; clipboard-write" src="about:blank"></iframe>
+<iframe id="app" title="청주공장 활동계획 대시보드" allow="camera; clipboard-read; clipboard-write" src="about:blank"></iframe>
 <script>
 {
   // ▼ 대시보드 주소 (Apps Script 웹 앱 /exec 주소). 주소가 바뀌면 이 한 줄만 고치세요.
-  const APP_URL = 'https://script.google.com/macros/s/AKfycbyre_-ueqK4I_LdFf7dtK-UQuTysZL05tI5BT56XzhgthTIDq0VelgCQ103GfIsYKHC/exec';
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbyUXEgnj8bEE0yLejsModtwSC9MSQZ6_8oWJR2TzaR3onUcpqhdAhOFFswoo10q-g2ARw/exec';
   const $ = id => document.getElementById(id);
   const f = $('app'), s = $('splash');
   let ready = false;
